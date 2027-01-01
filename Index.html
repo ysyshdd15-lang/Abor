@@ -1,0 +1,236 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Açaí Legal</title>
+<meta name="claude:search" content="Site cinematográfico de uma açaiteria em Manaus, em roxo, lavanda e creme. Tem cardápio com detalhes, montagem de açaí com preço automático e status de aberto ou fechado.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#1b0729;color:#f6efe2;font-family:Manrope,system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+.d{font-family:'Bodoni Moda',Georgia,serif;line-height:1.02}
+.m{display:block;overflow:hidden;padding-bottom:.12em}.m>span{display:block}
+.b{border:1px solid currentColor;border-radius:99px;padding:13px 24px;font-weight:500;transition:.35s;display:inline-block}.b:hover{background:#f6efe2;color:#2a0b40;transform:translateY(-3px)}
+.on{background:#c9b3f0;color:#240936;border-color:#c9b3f0}
+button:focus-visible{outline:2px solid #c9b3f0;outline-offset:4px}
+.grain{background:radial-gradient(circle at 50% 45%,#b99ddb 0,#62317f 30%,#1b0729 72%)}
+.w{display:inline-block;white-space:nowrap;vertical-align:top;padding:.22em .07em;margin:-.22em -.07em}.mk{overflow:hidden}
+.c{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+@keyframes up{from{transform:translateY(120%) rotateX(-90deg);opacity:0}}.k .c{animation:up .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*35ms)}
+@media(prefers-reduced-motion:reduce){.k .c{animation:none}}
+[data-a] .c{display:inline-block;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s,filter 1s;transition-delay:calc(var(--i)*30ms);transform:translateY(130%) rotateX(-90deg);opacity:0}
+[data-a=words] .c{transform:translateY(130%);transition-delay:calc(var(--w)*70ms)}
+[data-a=card] .c{transform:translateY(120%) skewY(18deg)}
+[data-a=flip] .c{transform:translateX(.6em) rotateY(-100deg)}
+[data-a=depth] .c{transform:translateZ(-600px) rotateX(70deg);filter:blur(10px)}
+[data-a=wave] .c{transform:translateY(120%);transition-delay:calc(var(--i)*80ms)}
+[data-a=cine] .c{transform:translateY(.5em) scale(3);filter:blur(8px)}
+[data-a=hero] .c{transition-duration:1.2s;transition-delay:calc(var(--w)*180ms + var(--i)*35ms)}
+[data-a=hsub] .c{transition-delay:calc(1s + var(--i)*18ms)}
+[data-a].vis .c{transform:none;opacity:1;filter:none}
+[data-a=read] .c{transform:none;opacity:1;transition:none}[data-a=read] .w{transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){[data-a] .c{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}[data-a] .w{opacity:1!important;transform:none!important}}
+</style></head><body><div id="r"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="fotos.js"></script>
+<script>"use strict";
+const { useState, useEffect, useRef } = React, { motion, AnimatePresence, MotionConfig } = Motion;
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const W = ({ c = '' }) => React.createElement("button", { type: "button", className: 'b ' + c }, "Pedir pelo WhatsApp");
+const T = ({ t, a, c = '', m = true }) => { let n = 0; const ws = t.split(' '); return React.createElement("span", { "data-a": a, className: c, style: { perspective: 700 } },
+    React.createElement("span", { className: "sr-only" }, t),
+    React.createElement("span", { "aria-hidden": "true" }, ws.map((w, i) => React.createElement(React.Fragment, { key: i + w },
+        React.createElement("span", { className: 'w ' + (m ? 'mk' : '') }, [...w].map((l, j) => React.createElement("span", { key: j + l, className: "c", style: { '--i': n++, '--w': i } }, l))),
+        i < ws.length - 1 ? ' ' : '')))); };
+const M = ({ t, c, a }) => React.createElement("h2", { className: 'd ' + c }, t.map(l => React.createElement("span", { className: "block", key: l },
+    React.createElement(T, { t: l, a: a, m: a != 'depth' }))));
+const P = [
+    ['Frozen Crocante', 14, 'p1', 'Açaí frozen, granola dourada e leite condensado.', 'Batido na hora em textura de sorvete, coberto com granola tostada e um fio generoso de leite condensado.', 'Açaí, xarope de guaraná, granola, leite condensado', 'Crocante e cremoso', '400 ml', 'Granola, leite condensado'],
+    ['Natural da Casa', 11, 'p2', 'Açaí puro, denso e encorpado.', 'Para quem quer o fruto em primeiro plano: polpa espessa, sabor terroso e doçura contida.', 'Polpa de açaí, água', 'Puro, intenso, sem confeitos', '300 ml', 'Farinha de tapioca à parte'],
+    ['Dueto Especial', 24, 'p3', 'Dois copos para dividir: granola e confeitos.', 'Um copo crocante de granola e outro colorido de confeitos, pensados para a mesa a dois.', 'Açaí, granola, confeitos de chocolate', 'Para duas pessoas', '2 x 300 ml', 'Granola, confeitos'],
+    ['Jardim de Morango', 18, 'p4', 'Morango, banana e granola em tigela.', 'Frutas cortadas na hora sobre açaí cremoso, com granola para fechar.', 'Açaí, morango, banana, granola', 'Fresco e frutado', '500 ml', 'Morango, banana, granola'],
+    ['Tigela Banquete', 22, 'p5', 'A tigela farta da casa.', 'Uma porção generosa com frutas e granola para quem chega com fome.', 'Açaí, granola, morango, banana', 'Generoso e completo', '700 ml', 'Leite em pó à parte'],
+    ['Legal Supremo', 21, 'p0', 'Camadas de leite condensado, morango e banana.', 'O copo assinatura: açaí gelado intercalado com leite condensado e coroado de frutas.', 'Açaí, leite condensado, morango, banana', 'Em camadas, muito gelado', '500 ml', 'Morango, banana, leite condensado']
+];
+const S = [['300 ml', 11], ['500 ml', 16], ['700 ml', 21]], X = [['Morango', 3], ['Banana', 2], ['Granola', 2], ['Leite condensado', 2.5], ['Leite em pó', 2.5], ['Chocolate', 3], ['Creme de ninho', 4]];
+function status() { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Manaus', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value])); const h = +p.hour + p.minute / 60; return p.weekday == 'Sun' ? h >= 14 && h < 21 : h >= 13 && h < 22; }
+function Status() { const [o, set] = useState(status()); useEffect(() => { const i = setInterval(() => set(status()), 30000); return () => clearInterval(i); }, []); return React.createElement("span", { className: "inline-flex items-center gap-2 text-sm font-bold" },
+    React.createElement("i", { className: "w-2 h-2 rounded-full", style: { background: o ? '#9be7a4' : '#ff9a9a' } }),
+    o ? 'ABERTO AGORA' : 'FECHADO AGORA'); }
+function Modal({ p, close }) {
+    useEffect(() => { const k = e => e.key == 'Escape' && close(); addEventListener('keydown', k); document.body.style.overflow = 'hidden'; return () => { removeEventListener('keydown', k); document.body.style.overflow = ''; }; }, []);
+    return React.createElement(motion.div, { className: "fixed inset-0 z-50 bg-[#12031df2] overflow-auto", role: "dialog", "aria-modal": "true", initial: { clipPath: 'circle(0% at 50% 60%)' }, animate: { clipPath: 'circle(150% at 50% 60%)' }, exit: { clipPath: 'circle(0% at 50% 60%)', opacity: 0 }, transition: { duration: .7, ease: [.76, 0, .24, 1] } },
+        React.createElement("div", { className: "max-w-5xl mx-auto grid md:grid-cols-2 gap-10 p-6 py-16" },
+            React.createElement("button", { onClick: close, autoFocus: true, className: "fixed right-4 top-12 b !py-2 bg-[#12031d] z-10" }, "Fechar"),
+            React.createElement(motion.img, { src: I[p[2]], alt: p[0], className: "w-full aspect-[4/5] object-contain md:sticky md:top-16", initial: { scale: 1.06 }, animate: { scale: 1 }, transition: { duration: 1.2 } }),
+            React.createElement(motion.div, { initial: { y: 50, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { delay: .3 } },
+                React.createElement("h3", { className: "k d text-5xl" },
+                    React.createElement(T, { t: p[0] })),
+                React.createElement("p", { className: "my-5 leading-relaxed" }, p[4]),
+                React.createElement("dl", null, [['Ingredientes', p[5]], ['Características', p[6]], ['Tamanho', p[7]], ['Acompanhamentos', p[8]]].map(([a, b]) => React.createElement("div", { key: a, className: "border-t border-white/20 py-3" },
+                    React.createElement("dt", { className: "text-[#c9b3f0] text-sm" }, a),
+                    React.createElement("dd", null, b)))),
+                React.createElement("p", { className: "d text-4xl my-5" }, brl(p[1])),
+                React.createElement(W, null))));
+}
+function Builder() {
+    const [s, setS] = useState(1), [x, setX] = useState([]);
+    const t = S[s][1] + x.reduce((a, i) => a + X[i][1], 0);
+    return React.createElement("section", { id: "monte", className: "bg-[#f6efe2] text-[#2a0b40] px-6 py-28" },
+        React.createElement("div", { className: "max-w-5xl mx-auto grid md:grid-cols-2 gap-12" },
+            React.createElement("div", null,
+                React.createElement(M, { a: "flip", t: ['Monte o', 'seu açaí'], c: "text-6xl md:text-8xl" }),
+                React.createElement("p", { className: "mt-8 mb-3 font-bold" },
+                    React.createElement(T, { a: "words", t: "Tamanho" })),
+                React.createElement("div", { className: "flex gap-2 flex-wrap" }, S.map((v, i) => React.createElement("button", { key: i, "aria-pressed": s == i, onClick: () => setS(i), className: 'b !px-5 ' + (s == i ? 'on' : '') }, v[0]))),
+                React.createElement("p", { className: "mt-8 mb-3 font-bold" },
+                    React.createElement(T, { a: "words", t: "Acompanhamentos" })),
+                React.createElement("div", { className: "flex gap-2 flex-wrap" }, X.map((v, i) => React.createElement(motion.button, { whileTap: { scale: .9 }, key: i, "aria-pressed": x.includes(i), onClick: () => setX(x.includes(i) ? x.filter(j => j != i) : [...x, i]), className: 'border border-[#2a0b40]/30 rounded-full px-4 py-3 ' + (x.includes(i) ? 'on' : '') },
+                    v[0],
+                    " + ",
+                    brl(v[1]))))),
+            React.createElement("div", { className: "bg-[#2a0b40] text-[#f6efe2] rounded-t-full px-8 pt-24 pb-10 text-center self-start md:sticky md:top-10" },
+                React.createElement(motion.img, { src: I.cut, alt: "", className: "h-56 mx-auto", animate: { scale: .8 + s * .13 } }),
+                React.createElement("p", { className: "mt-5" },
+                    S[s][0],
+                    x.length ? ', com ' + x.map(i => X[i][0].toLowerCase()).join(', ') : ', puro'),
+                React.createElement(AnimatePresence, { mode: "wait" },
+                    React.createElement(motion.p, { key: t, "aria-live": "polite", initial: { y: 20, opacity: 0 }, animate: { y: 0, opacity: 1 }, exit: { y: -20, opacity: 0 }, transition: { duration: .18 }, className: "k d text-6xl my-5" },
+                        React.createElement(T, { m: false, t: brl(t) }))),
+                React.createElement(W, null))));
+}
+function App() {
+    const [o, setO] = useState(null), cup = useRef();
+    useEffect(() => {
+        gsap.registerPlugin(ScrollTrigger);
+        const mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            gsap.from('.in', { y: 220, scale: .7, opacity: 0, duration: 1.8, ease: 'expo.out' });
+            gsap.to('.fl', { y: -22, rotation: 1.5, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+            gsap.to('.px', { yPercent: 14, scale: 1, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+            const tl = gsap.timeline({ scrollTrigger: { trigger: '#cine', start: 'top top', end: '+=140%', pin: true, scrub: 1 } });
+            tl.fromTo('.z', { clipPath: 'circle(30% at 50% 50%)' }, { clipPath: 'circle(100% at 50% 50%)' }).fromTo('.z img', { scale: .94 }, { scale: 1 }, 0);
+            gsap.utils.toArray('.pi').forEach(i => gsap.fromTo(i, { yPercent: -7, scale: 1.18 }, { yPercent: 7, scale: 1.18, ease: 'none', scrollTrigger: { trigger: i.parentNode, scrub: true } }));
+        });
+        return () => mm.revert();
+    }, []);
+    useEffect(() => {
+        const all = s => [...document.querySelectorAll(s)];
+        const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vis', e.isIntersecting)), { rootMargin: '-4% 0px -4% 0px' });
+        all('[data-a]').forEach(e => io.observe(e));
+        let raf;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const move = () => {
+            raf = 0;
+            if (calm)
+                return;
+            const H = innerHeight, cl = v => Math.max(0, Math.min(1, v));
+            const p = cl(scrollY / (H * .75));
+            all('.hero .w').forEach((w, i) => { w.style.transform = `translateY(${-p * (50 + i * 28)}px)`; w.style.opacity = 1 - p; });
+            all('h2>span').forEach((s, i) => { const r = s.parentNode.getBoundingClientRect(); s.style.transform = `translateX(${(r.top / H - .5) * (i % 2 ? 40 : -24)}px)`; });
+            all('[data-a=read]').forEach(e => { const ws = e.querySelectorAll('.w'), k = cl((H * .9 - e.getBoundingClientRect().top) / (H * .55)) * ws.length; ws.forEach((w, i) => w.style.opacity = .15 + .85 * cl(k - i)); });
+        };
+        const on = () => { raf = raf || requestAnimationFrame(move); };
+        addEventListener('scroll', on, { passive: true });
+        move();
+        return () => { io.disconnect(); removeEventListener('scroll', on); };
+    }, []);
+    const tilt = e => { const r = e.currentTarget.getBoundingClientRect(); gsap.to(cup.current, { rotationY: ((e.clientX - r.left) / r.width - .5) * 26, rotationX: -((e.clientY - r.top) / r.height - .5) * 14, duration: .8 }); };
+    return React.createElement(MotionConfig, { reducedMotion: "user" },
+        React.createElement("nav", { className: "absolute inset-x-0 top-0 z-20 flex justify-between items-center p-6" },
+            React.createElement("a", { href: "#top", className: "d text-2xl" }, "A\u00E7a\u00ED Legal"),
+            React.createElement("div", { className: "hidden md:flex gap-8" },
+                React.createElement("a", { href: "#cardapio" }, "Card\u00E1pio"),
+                React.createElement("a", { href: "#monte" }, "Monte o seu"),
+                React.createElement("a", { href: "#sobre" }, "Sobre")),
+            React.createElement(Status, null)),
+        React.createElement("header", { id: "top", onPointerMove: tilt, className: "grain relative min-h-[760px] h-[100svh] overflow-hidden flex flex-col items-center justify-end pb-8 text-center" },
+            React.createElement("div", { className: "px absolute inset-x-0 top-20 flex justify-center", style: { perspective: 900 } },
+                React.createElement("div", { ref: cup },
+                    React.createElement("div", { className: "in" },
+                        React.createElement("img", { className: "fl h-[44svh] max-h-[520px] max-w-none drop-shadow-[0_50px_40px_rgba(10,0,20,.6)]", src: I.cut, alt: "Copo de a\u00E7a\u00ED com morango, banana e leite condensado" })))),
+            React.createElement("div", { className: "absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-[#1b0729] via-[#1b0729cc] to-transparent" }),
+            React.createElement("h1", { className: "hero d relative uppercase text-[11.5vw] md:text-7xl max-w-4xl px-4" },
+                React.createElement(T, { a: "hero", t: "O melhor a\u00E7a\u00ED da sua cidade" })),
+            React.createElement("p", { className: "relative mt-4 px-6 text-base md:text-lg" },
+                React.createElement(T, { a: "hsub", t: "O sabor que transforma cada momento." })),
+            React.createElement("div", { className: "relative mt-5 flex gap-3 flex-wrap justify-center" },
+                React.createElement(W, null),
+                React.createElement("a", { className: "b", href: "#cardapio" }, "Ver card\u00E1pio"))),
+        React.createElement("section", { id: "cine", className: "relative h-[100svh] overflow-hidden" },
+            React.createElement("div", { className: "z absolute inset-0" },
+                React.createElement("img", { src: I.p0, alt: "Detalhe do a\u00E7a\u00ED com frutas", className: "w-full h-full object-contain" }),
+                React.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-[#1b0729] to-transparent" })),
+            React.createElement("p", { className: "zt d absolute bottom-16 inset-x-6 text-center text-4xl md:text-6xl" },
+                React.createElement(T, { a: "cine", t: "Gelado, denso,", m: false }),
+                React.createElement("br", null),
+                React.createElement(T, { a: "cine", t: "feito na hora.", m: false }))),
+        React.createElement("section", { id: "cardapio", className: "px-6 py-28 max-w-6xl mx-auto" },
+            React.createElement(M, { a: "up", t: ['Cardápio'], c: "text-6xl md:text-8xl" }),
+            React.createElement("div", { className: "flex gap-4 flex-wrap items-center justify-between mt-4 mb-14" },
+                React.createElement("p", null,
+                    React.createElement(T, { a: "words", t: "Toque em um a\u00E7a\u00ED para conhecer os detalhes." })),
+                React.createElement(W, null)),
+            React.createElement("div", { className: "grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16" }, P.map((p, i) => React.createElement(motion.button, { key: p[0], whileHover: { y: -12, rotateX: 4 }, whileTap: { scale: .97 }, style: { transformPerspective: 900 }, onClick: () => setO(p), className: 'text-left ' + (i % 3 == 1 ? 'lg:mt-20' : '') },
+                React.createElement("div", { className: "overflow-hidden aspect-[4/5] rounded-t-full bg-[#3b1457]" },
+                    React.createElement("div", { className: "relative w-full h-full" },
+                        React.createElement("img", { className: "absolute inset-0 w-full h-full object-cover blur-2xl opacity-60", src: I[p[2]], alt: "" }),
+                        React.createElement("img", { className: "relative w-full h-full object-contain", src: I[p[2]], alt: p[0] }))),
+                React.createElement("div", { className: "flex justify-between items-baseline gap-3 mt-4" },
+                    React.createElement("h3", { className: "d text-2xl" },
+                        React.createElement(T, { a: "card", t: p[0] })),
+                    React.createElement("span", { className: "text-[#c9b3f0] font-bold" }, brl(p[1]))),
+                React.createElement("p", { className: "text-sm mt-1 opacity-80" },
+                    React.createElement(T, { a: "words", t: p[3] })))))),
+        React.createElement(Builder, null),
+        React.createElement("section", { id: "sobre", className: "px-6 py-32 bg-[#3b1457]" },
+            React.createElement("div", { className: "max-w-3xl mx-auto" },
+                React.createElement(M, { a: "depth", t: ['Nasceu numa', 'tarde quente', 'de Manaus'], c: "text-5xl md:text-7xl" }),
+                React.createElement("p", { className: "mt-10 text-lg leading-loose" },
+                    React.createElement(T, { a: "read", m: false, t: "A A\u00E7a\u00ED Legal come\u00E7ou com um balc\u00E3o pequeno no Bairro da Paz e uma ideia simples: servir a\u00E7a\u00ED cremoso, sem pressa e com acompanhamento de verdade. A vizinhan\u00E7a virou fila, a fila virou conversa, e cada copo continua sendo montado um a um." })))),
+        React.createElement("footer", { className: "px-6 py-20 max-w-6xl mx-auto grid md:grid-cols-3 gap-10" },
+            React.createElement("div", null,
+                React.createElement("p", { className: "d text-4xl mb-4" },
+                    React.createElement(T, { a: "wave", t: "A\u00E7a\u00ED Legal" })),
+                React.createElement(Status, null)),
+            React.createElement("div", null,
+                React.createElement("p", null,
+                    "Rua das Palmeiras, 120, Bairro da Paz",
+                    React.createElement("br", null),
+                    "Manaus, AM (endere\u00E7o fict\u00EDcio)"),
+                React.createElement("p", { className: "mt-4" },
+                    "Segunda a s\u00E1bado: 13h \u00E0s 22h",
+                    React.createElement("br", null),
+                    "Domingo: 14h \u00E0s 21h")),
+            React.createElement("div", null,
+                React.createElement("p", { className: "mb-4" },
+                    "Instagram @acailegal.ficticio",
+                    React.createElement("br", null),
+                    "Facebook A\u00E7a\u00ED Legal"),
+                React.createElement(W, null))),
+        React.createElement(AnimatePresence, null, o && React.createElement(Modal, { p: o, close: () => setO(null) })));
+}
+ReactDOM.createRoot(document.getElementById('r')).render(React.createElement(App, null));
+</script><style>
+.lg{background:#f6efe2;color:#2a0b40;border:0;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0008;font-size:14px;line-height:1.6}
+.lg button{border:1px solid #2a0b40;border-radius:99px;padding:10px 14px;font-weight:700;flex:1}
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;z-index:40}
+#dl{max-width:min(620px,92vw);max-height:82vh;overflow:auto}#dl::backdrop{background:#12031dcc}#dl h2{font-size:24px;margin:0 0 8px}#dl h3{font-weight:700;margin:14px 0 2px}
+#lk{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:24px;font-size:13px}#lk button{text-decoration:underline}
+</style>
+<nav id="lk" aria-label="Informações legais"><button data-d="priv">Política de Privacidade</button><button data-d="cook">Política de Cookies</button><button data-d="term">Termos de Uso</button><button id="pref">Preferências de cookies</button></nav>
+<div id="ck" class="lg" role="region" aria-label="Aviso de cookies" hidden><p>Usamos apenas o armazenamento necessário para lembrar sua escolha. Hoje não há cookies de publicidade nem de análise. <button data-d="cook" style="border:0;padding:0;text-decoration:underline">Saiba mais</button></p><div style="display:flex;gap:10px;margin-top:12px"><button data-c="recusado">Recusar opcionais</button><button data-c="aceito">Aceitar opcionais</button></div></div>
+<dialog id="dl" class="lg"><div id="tx"></div><form method="dialog" style="display:flex;margin-top:18px"><button>Fechar</button></form></dialog>
+<script>
+(()=>{const $=s=>document.querySelector(s),C='[PREENCHER: e-mail de contato]',E='<p><em>Atualizada em 1º de janeiro de 2027. Responsável: Açaí Legal, [PREENCHER: razão social e CNPJ]. Contato: '+C+'.</em></p>';
+const D={priv:'<h2>Política de Privacidade</h2><h3>Dados coletados</h3><p>O site não tem cadastro, formulários nem pagamento. A montagem do açaí fica só no seu aparelho. Os botões de WhatsApp são apenas visuais.</p><h3>Serviços de terceiros</h3><p>Fontes e bibliotecas são carregadas de servidores externos (Google Fonts, cdnjs, jsDelivr e Tailwind), que recebem dados técnicos como endereço IP e navegador. A hospedagem também pode registrar esses dados.</p><h3>Seus direitos (LGPD, Lei 13.709/2018)</h3><p>Você pode pedir confirmação do tratamento, acesso, correção, eliminação e informações sobre compartilhamento pelo contato abaixo. Também pode reclamar à ANPD.</p>',
+cook:'<h2>Política de Cookies</h2><h3>Necessário</h3><p>Guardamos no armazenamento local do navegador a sua escolha sobre este aviso.</p><h3>Opcionais</h3><p>Nenhum está em uso. Se forem adicionados, só serão ativados com o seu aceite e serão descritos aqui.</p><h3>Como mudar</h3><p>Use “Preferências de cookies” no fim da página ou apague os dados do navegador.</p>',
+term:'<h2>Termos de Uso</h2><h3>Conteúdo</h3><p>O site apresenta o cardápio da Açaí Legal. Fotos são ilustrativas. Preços e disponibilidade podem mudar e são confirmados no atendimento.</p><h3>Pedidos</h3><p>O site não recebe pedidos nem pagamentos.</p><h3>Alergênicos</h3><p>Consulte a loja sobre leite, glúten, amendoim e outros ingredientes antes de consumir.</p><h3>Direitos</h3><p>Marca e conteúdo não podem ser copiados sem autorização. Estes termos seguem a lei brasileira.</p>'};
+let v;try{v=localStorage.getItem('ck')}catch(e){}$('#ck').hidden=!!v;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.d){$('#tx').innerHTML=D[b.dataset.d]+E;$('#dl').showModal()}
+if(b.dataset.c){try{localStorage.setItem('ck',b.dataset.c)}catch(e){}$('#ck').hidden=true}
+if(b.id=='pref')$('#ck').hidden=false})})();
+</script>
+</body></html>
